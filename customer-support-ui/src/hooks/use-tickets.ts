@@ -45,16 +45,18 @@ export function useSuggestions(id: string, enabled: boolean) {
 
 /** Debounced similar-resolved-ticket search for text the user is still typing. */
 export function useSimilarSearch(text: string) {
+  const trimmed = text.trim();
   const [debounced, setDebounced] = useState("");
   useEffect(() => {
-    const handle = setTimeout(
-      () => setDebounced(text.trim()),
-      SEARCH_DEBOUNCE_MS,
-    );
+    const delay = trimmed.length >= SEARCH_MIN_CHARS ? SEARCH_DEBOUNCE_MS : 0;
+    const handle = setTimeout(() => setDebounced(trimmed), delay);
     return () => clearTimeout(handle);
-  }, [text]);
+  }, [trimmed]);
 
-  const query = debounced.length >= SEARCH_MIN_CHARS ? debounced : "";
+  const query =
+    trimmed.length >= SEARCH_MIN_CHARS && debounced.length >= SEARCH_MIN_CHARS
+      ? debounced
+      : "";
   return useQuery({
     queryKey: ticketKeys.search(query),
     queryFn: () => searchTickets(query),

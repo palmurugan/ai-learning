@@ -71,6 +71,6 @@ Full design, DB schema and tuning levers: [docs/plans/rag-resolution-suggestions
 1. Foundation + ticket CRUD (done)
 2. Embeddings on create (Gemini `gemini-embedding-001`, 768 dims) + backfill (done)
 3. Similarity search `POST /tickets/search` (pgvector HNSW, cosine) (done)
-4. `GET /tickets/{id}/suggestions` – grounded LLM answer with cited tickets + feedback log (done)
+4. `GET /tickets/{id}/suggestions` â€“ grounded LLM answer with cited tickets + feedback log (done)
 5. Retrieval evaluation (hit-rate@k on a golden set)
 6. Dockerfile + CI

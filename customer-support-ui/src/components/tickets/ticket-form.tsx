@@ -25,6 +25,7 @@ export function TicketForm() {
     register,
     handleSubmit,
     setError,
+    reset,
     control,
     formState: { errors },
   } = useForm<FormValues>({
@@ -41,6 +42,8 @@ export function TicketForm() {
   const onSubmit = handleSubmit((values) =>
     createTicket.mutate(values, {
       onSuccess: (ticket) => {
+        // Cache Components keeps routes mounted via <Activity>; reset so revisiting /tickets/new starts blank.
+        reset();
         toast.success("Ticket created");
         router.push(`/tickets/${ticket.id}`);
       },
