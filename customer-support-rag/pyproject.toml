@@ -20,6 +20,7 @@ dependencies = [
 
 [project.scripts]
 support-rag = "support_rag.main:run"
+support-rag-cli = "support_rag.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

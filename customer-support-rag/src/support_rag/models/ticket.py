@@ -3,7 +3,7 @@ import uuid
 from datetime import UTC, datetime
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, Enum, Text, func
+from sqlalchemy import CHAR, DateTime, Enum, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -26,8 +26,12 @@ class Ticket(Base):
     status: Mapped[TicketStatus] = mapped_column(
         Enum(TicketStatus, name="ticket_status"), default=TicketStatus.open
     )
-    # Populated in the embedding phase once a ticket is resolved.
+    # Embedding of build_ticket_text(); set when the ticket is created (NULL until backfilled
+    # if the embedding provider failed).
     embedding: Mapped[list[float] | None] = mapped_column(Vector(get_settings().embedding_dim))
+    embedding_model: Mapped[str | None] = mapped_column(String(100))
+    embedding_text_hash: Mapped[str | None] = mapped_column(CHAR(64))
+    embedded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
